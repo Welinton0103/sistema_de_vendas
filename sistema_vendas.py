@@ -1,3 +1,4 @@
+
 estoque_produtos = {
 1 : {"nome":"Shi-tzu", "preço": 400.00, "quantidade": 2 },
 2 : {"nome":"Pastor-Alemão", "preço": 800.00, "quantidade": 7 },
@@ -9,9 +10,12 @@ estoque_produtos = {
 8 : {"nome":"Chiuaua", "preço": 600.00, "quantidade": 7 },
 9 : {"nome":"Golden", "preço": 1200.00, "quantidade": 7 },
 10 : {"nome":"Spitz-Alemão", "preço": 850.00, "quantidade": 7 },
+
+
 }
 
 carrinho = []
+subtotal = 0
 
 while True:
 
@@ -23,8 +27,8 @@ while True:
     print ("[3] Visualizar Carrinho")
     print ("[4] Finalizar Compra")
     print ("[0] Sair do Sistema")
-
     print (".-.-"*5)
+
     opcao = int(input( "Escolha uma opção: "))
 
     if opcao == 1:
@@ -59,16 +63,43 @@ while True:
     elif opcao == 3:
         if carrinho:
             print("Visualizando Carrinho")
-            subtotal = 0
             for i in carrinho:
                 print (f"{i["qtd"]}x {i["nome"]} no valor de R${i["preco"]}(cada)\nTotal R${i["preco_total"]}")
-            subtotal += i["preco_total"]
+                if subtotal != i["preco_total"]:
+                     subtotal += i("preco-total")
             print (f"Subtotal da Compra R${subtotal}")
         else:
             print(carrinho if carrinho else "Carrinho Vazio")
 
     elif opcao == 4:
         print("Finalizando a Compra.")
+        if not carrinho:
+            print ("O seu carrinho, esta vazio, nao e possivel finaliozar a compra ")
+        else:
+         desconto = 0
+        cupom = input (" Digite um cupom de desconto ou caso não tenha um, pressione ENTER: ")
+
+        if cupom == "DEV10":
+            desconto = subtotal * 0.1
+            print ("Cupom válido: Voce obteve 10% de desconto")
+        elif cupom == "DEV20" and subtotal > 500:
+            desconto = subtotal * 0.2
+            print("Cupom válido: Voce obteve 20% de desconto")
+
+        elif len(cupom) == 0:
+            print ("Nenhum cuopom foi adicionado")
+        else:
+            print ("Cupom inválido. Nenhum desconto adicionado")
+
+        print ("----------- RESUMO DO PEDIDO ----------")
+        print (f"Subtotal da compra: R${subtotal:.2f}")
+        print(f"Desconto: R${desconto:.2f}")
+        print(f"Valor final: R${subtotal - desconto :.2f}")
+        print  ("-" * 30)
+
+
+
+
 
     elif opcao == 0:
         print ("Sistema encerrado.")
